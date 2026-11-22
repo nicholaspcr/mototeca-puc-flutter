@@ -6,3 +6,7 @@
 MOTOTECA_APP_ID = motociclista
 MOTOTECA_APP_NAME = Mototeca
 #include? "App.xcconfig"
+
+// iOS keys local-network permission by executable UUID, and both apps share
+// the native Runner binary; a per-app (unused) rpath gives each its own UUID.
+OTHER_LDFLAGS = $(inherited) -Wl,-rpath,@executable_path/mototeca-$(MOTOTECA_APP_ID)
