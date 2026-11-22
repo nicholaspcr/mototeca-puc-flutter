@@ -40,7 +40,8 @@ STORAGE_PUBLIC_URL=http://$HOST:9000 docker compose up -d --build
 curl -sf --retry 60 --retry-connrefused --retry-delay 1 "$API/healthz" >/dev/null
 API=$API sh scripts/seed.sh
 
-DEVICE=${DEVICE:-$(flutter devices | awk -F' • ' '$3 == "ios" && !/simulator/ {print $2; exit}')}
+# Columns are space-padded, so trim each field before matching.
+DEVICE=${DEVICE:-$(flutter devices | awk -F'•' '{for (i = 1; i <= NF; i++) gsub(/^ +| +$/, "", $i)} $3 == "ios" && !/simulator/ {print $2; exit}')}
 [ -n "$DEVICE" ] || { echo "no iPhone found: plug it in, unlock it and trust this Mac" >&2; exit 1; }
 
 cd mobile
