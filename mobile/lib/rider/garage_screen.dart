@@ -8,6 +8,7 @@ import '../shared/service_detail_screen.dart';
 import '../state/app_scope.dart';
 import '../storage/garage_store.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/feedback.dart';
 import '../widgets/mt_widgets.dart';
 import 'garage_dialogs.dart';
@@ -235,6 +236,7 @@ class _GarageScreenState extends State<GarageScreen> {
               listenable: state.garage,
               builder: (context, _) => _localBody(state.garage),
             ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 

@@ -44,6 +44,10 @@ flutter run -d chrome -t lib/main_rider.dart   # Mototeca Motociclista
 
 On Android, add `--flavor shop` or `--flavor rider`; both install side by side.
 
+To preview the ad banner from the monetization proposal, add
+`--dart-define=MOTOTECA_ADS=sim` to the rider app. It is a simulation, with
+no ad SDK, shown on the garage, reminders and plate lookup screens.
+
 To sign in, tap **Entrar** and leave the fields blank. Sample data:
 
 | | |

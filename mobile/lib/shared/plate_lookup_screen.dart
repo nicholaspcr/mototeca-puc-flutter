@@ -8,6 +8,7 @@ import '../models/service_record.dart';
 import '../repositories/service_record_repository.dart';
 import '../state/app_scope.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/feedback.dart';
 import '../widgets/mt_widgets.dart';
 import '../widgets/note_sheet.dart';
@@ -151,6 +152,8 @@ class _PlateLookupScreenState extends State<PlateLookupScreen> {
           if (_history != null) ..._results(_history!),
         ],
       ),
+      // Shows only in the rider app; the workshop app never carries ads.
+      bottomNavigationBar: const AdBanner(),
     );
   }
 

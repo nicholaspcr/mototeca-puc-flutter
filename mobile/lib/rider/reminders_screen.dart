@@ -5,6 +5,7 @@ import '../models/owner.dart';
 import '../state/app_scope.dart';
 import '../theme.dart';
 import '../widgets/feedback.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/mt_widgets.dart';
 
 /// Lembretes — km-based maintenance reminders.
@@ -46,6 +47,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     return Scaffold(
       appBar: const MtAppBar(title: 'Lembretes'),
       body: AppScope.of(context).owner == null ? _signedOut() : _reminders(),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
